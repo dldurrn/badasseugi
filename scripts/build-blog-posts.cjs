@@ -706,6 +706,22 @@ function cell(x, y, size, ch) {
         fill="${INK}" text-anchor="middle">${ch}</text>`;
 }
 
+/*
+  제목 줄이 오른쪽 글자 칸(x=810~)을 덮지 않게 글자 크기를 줄입니다.
+  예전에는 80px 로 고정이라 「띄어쓰기 어려워하는 아이」 같은 긴 줄이 칸 밑으로 들어가 글자가 겹쳤습니다.
+  한글은 한 글자가 1em, 공백·기호는 좁아서 글자별로 어림잡습니다.
+*/
+const COVER_TEXT_MAX = 690; // 글자 칸(x=810)까지 남기는 폭
+function fitFont(text, base, max = COVER_TEXT_MAX) {
+  let em = 0;
+  for (const ch of [...text]) {
+    if (ch === ' ') em += 0.32;
+    else if (/[!-~]/.test(ch)) em += 0.58;
+    else em += 1.0;
+  }
+  return Math.min(base, Math.floor(max / em));
+}
+
 function coverSvg({ l1, l2, sub, chars }) {
   const W = 1200;
   const H = 630;
@@ -716,8 +732,8 @@ function coverSvg({ l1, l2, sub, chars }) {
   ${rules.join('\n  ')}
   <rect x="34" y="34" width="${W - 68}" height="${H - 68}" rx="22" fill="none" stroke="${GRID_FAINT}" stroke-width="3"/>
   <rect x="34" y="34" width="14" height="${H - 68}" rx="7" fill="${GRID}"/>
-  <text x="96" y="262" font-family="${SERIF}" font-size="80" font-weight="700" fill="${INK}">${l1}</text>
-  <text x="96" y="362" font-family="${SERIF}" font-size="80" font-weight="700" fill="${GRID_DEEP}">${l2}</text>
+  <text x="96" y="262" font-family="${SERIF}" font-size="${fitFont(l1, 80)}" font-weight="700" fill="${INK}">${l1}</text>
+  <text x="96" y="362" font-family="${SERIF}" font-size="${fitFont(l2, 80)}" font-weight="700" fill="${GRID_DEEP}">${l2}</text>
   <text x="98" y="432" font-family="${SANS}" font-size="32" fill="${INK_SOFT}">${sub}</text>
   ${cell(810, 215, 150, chars[0])}
   ${cell(980, 215, 150, chars[1])}
