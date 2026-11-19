@@ -207,6 +207,8 @@ const POSTS = [
   },
 ];
 
+POSTS.push(...require('./spelling-data-2.cjs'));
+
 for (const p of POSTS) {
   const file = `${p.n}-${p.slug}.html`;
   const topic = p.cover.l1;

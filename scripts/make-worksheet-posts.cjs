@@ -3,7 +3,7 @@
 // 44번은 손으로 쓴 글이라 만들지 않습니다.
 const fs = require('fs');
 const path = require('path');
-const sheets = require('./worksheets-data.cjs').filter((s) => s.n >= 45);
+const sheets = require('./worksheets-data.cjs').filter((s) => s.n >= 64);
 const ROOT = path.join(__dirname, '..');
 const buildPath = path.join(__dirname, 'build-blog-posts.cjs');
 let build = fs.readFileSync(buildPath, 'utf8');

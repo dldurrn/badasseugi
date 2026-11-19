@@ -161,3 +161,5 @@ module.exports = [
     naverIntro: '받아쓰기 시험 전에 실전처럼 한 번 풀어 보고 싶으신가요? 받침, 겹받침, 사이시옷, 띄어쓰기를 섞은 종합 문장 10개를 원고지 칸 PDF로 준비했어요.',
   }),
 ];
+
+module.exports.push(...require('./worksheets-data-2.cjs'));
