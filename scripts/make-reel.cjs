@@ -686,6 +686,53 @@ const REELS = [
     hook: ['안 해도 된다고 말할 때', '쓰다 보면 틀립니다'],
     bonus: { wrong: '구지', right: '굳이' },
   },
+  /*
+    **11차 — 투표형 5회차.** 어른 넷(금세·설레요·바라·하마터면) + 아이 하나(할게요).
+    금세·설레요·바라는 블로그 61~62·60번과 같은 규칙이라 글과 릴스가 서로를 끌어옵니다.
+    훅에는 정답 낱말을 넣지 않았습니다.
+  */
+  {
+    file: '1_금세',
+    id: 'geumse-1',
+    format: 'dad',
+    vote: true,
+    hook: ['눈 녹은 얘기를 쓰다', '손이 멈췄습니다'],
+    bonus: { wrong: '금새', right: '금세' },
+  },
+  {
+    file: '2_설레요',
+    id: 'seollaeda-1',
+    format: 'dad',
+    vote: true,
+    flip: true,
+    hook: ['아이 소풍 전날 밤', '카톡 쓰다 멈췄습니다'],
+    bonus: { wrong: '설레임', right: '설렘' },
+  },
+  {
+    file: '3_바라',
+    id: 'bara-1',
+    format: 'dad',
+    vote: true,
+    hook: ['편지 끝에 늘 쓰던 말', '틀렸다는 걸 알았습니다'],
+    bonus: { wrong: '바램', right: '바람' },
+  },
+  {
+    file: '4_하마터면',
+    id: 'hamateomyeon-1',
+    format: 'dad',
+    vote: true,
+    flip: true,
+    hook: ['아찔했던 얘기를', '쓰다가 틀렸습니다'],
+    bonus: { wrong: '하마트면', right: '하마터면' },
+  },
+  {
+    file: '5_할게요',
+    id: 'ge-1',
+    format: 'quiz',
+    vote: true,
+    hook: ['말하는 대로 썼다가', '저학년이 자주 틀립니다'],
+    bonus: { wrong: '할께요', right: '할게요' },
+  },
 ];
 
 /** 한 프레임이 어느 장면의 몇 초인지. */
