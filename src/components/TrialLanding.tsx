@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import { grade } from '@/lib/grading';
+import { SUPPORT_URL } from '@/lib/legal';
 import { DEMO_SENTENCES } from '@/lib/demo';
 import { demoSpeech } from '@/lib/demo-speech';
 import { DEFAULT_SETTINGS } from '@/lib/settings';
@@ -237,6 +238,15 @@ function LegalLinks() {
       <Link href="/privacy" className="underline underline-offset-2">
         개인정보처리방침
       </Link>
+      {' · '}
+      <a
+        href={SUPPORT_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-2"
+      >
+        만든 사람 후원하기
+      </a>
     </p>
   );
 }

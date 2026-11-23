@@ -12,6 +12,13 @@
 export const OPERATOR = '이영훈';
 export const CONTACT = 'lyhza@naver.com';
 
+/**
+ * 후원 링크. 앱 소개 사이트(짠앱 등)가 「만든 사람인지」 확인하려고
+ * 사이트 안에서 같은 링크를 찾으므로, 로그인 전 화면(/try)에 반드시 걸려 있어야 합니다.
+ * 아이 화면에는 걸지 않습니다 — 아이가 결제 페이지로 나가는 길을 만들 까닭이 없습니다.
+ */
+export const SUPPORT_URL = 'https://buymeacoffee.com/dldurrn';
+
 /** 개인정보처리방침 시행일 */
 export const PRIVACY_DATE = '2026년 10월 18일';
 

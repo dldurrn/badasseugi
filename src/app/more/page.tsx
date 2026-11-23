@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { InstallRow } from '@/components/InstallGuide';
 import { ShowGuideAgain } from '@/components/ShowGuideAgain';
-import { CONTACT } from '@/lib/legal';
+import { CONTACT, SUPPORT_URL } from '@/lib/legal';
 import { readActiveProfile } from '@/lib/profile-server';
 
 export const metadata = { title: '더보기 · 받아쓰기 공책' };
@@ -103,6 +103,19 @@ export default async function MorePage() {
         </a>
         {' 로 알려 주세요'}
       </p>
+      {isParent && (
+        <p className="mt-2 text-center text-xs" style={{ color: 'var(--ink-faint)' }}>
+          <a
+            href={SUPPORT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+            style={{ color: 'var(--ink-soft)' }}
+          >
+            만든 사람 후원하기 ☕
+          </a>
+        </p>
+      )}
     </main>
   );
 }
