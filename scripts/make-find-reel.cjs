@@ -53,6 +53,45 @@ const REELS = [
     label: '틀린 곳 찾기',
     tail: '초등 아들 받아쓰기 봐주다 만들었습니다 🐸',
   },
+  /* 아이 수준 셋 + 어른 하나. 둘째 줄은 「글자 하나가 틀렸어요」로 묶어 시리즈로 읽히게 하고 첫 줄만 장면을 바꿉니다. */
+  {
+    file: '2_좋아요',
+    wrong: '고양이가 너무 조아요.',
+    right: '고양이가 너무 좋아요.',
+    hook: ['아이 일기장에서 찾았어요', '글자 하나가 틀렸어요'],
+    why: '「좋다」의 ㅎ 받침은 소리가 안 나도 써요',
+    label: '틀린 곳 찾기',
+    tail: '초등 1·2학년 받아쓰기 · 맞춤법',
+  },
+  {
+    file: '3_갔다',
+    wrong: '어제 공원에 같다.',
+    right: '어제 공원에 갔다.',
+    hook: ['그림일기 첫 줄부터', '글자 하나가 틀렸어요'],
+    why: '다녀온 일은 「갔다」, 똑같다는 「같다」예요',
+    // 「같다」는 있는 말이라 「틀린 표기」라고 하면 거짓말이 됩니다(make-reel.cjs 의 comparePair 와 같은 이유).
+    labels: ['이 문장에선 틀려요', '이 문장에선 맞아요'],
+    label: '틀린 곳 찾기',
+    tail: '초등 1·2학년 받아쓰기 · 맞춤법',
+  },
+  {
+    file: '4_꺾었어요',
+    wrong: '동생이 꽃을 꺽었어요.',
+    right: '동생이 꽃을 꺾었어요.',
+    hook: ['받아쓰기 숙제에서', '글자 하나가 틀렸어요'],
+    why: '「꺾다」는 받침이 ㄲ이에요',
+    label: '틀린 곳 찾기',
+    tail: '초등 1·2학년 받아쓰기 · 맞춤법',
+  },
+  {
+    file: '5_어이없는',
+    wrong: '정말 어의없는 일이에요.',
+    right: '정말 어이없는 일이에요.',
+    hook: ['카톡 보내기 직전에', '글자 하나가 틀렸어요'],
+    why: '「어이없다」가 한 낱말이에요',
+    label: '틀린 곳 찾기',
+    tail: '초등 아들 받아쓰기 봐주다 만들었습니다 🐸',
+  },
 ];
 
 /* ---------------- 시간표 ---------------- */
@@ -207,12 +246,13 @@ function scene(reel, t) {
   }
   if (t >= startOf('reveal') && t < startOf('why')) {
     const ch = toCells(reel.right)[idx];
-    inner += rise(at(reveal, 1.2, 0.35), fit(`「${wrongCells[idx]}」이 아니라 「${ch}」`, below + 10, 60, { weight: 700, color: GRID_DEEP }));
+    inner += rise(at(reveal, 1.2, 0.35), fit(`「${wrongCells[idx]}」${((wrongCells[idx].charCodeAt(0) - 0xac00) % 28) ? '이' : '가'} 아니라 「${ch}」`, below + 10, 60, { weight: 700, color: GRID_DEEP }));
   }
   if (t >= startOf('why')) {
     const p = s('why');
-    const wWord = reel.wrong.split(' ').find((w, i) => w !== reel.right.split(' ')[i]);
-    const rWord = reel.right.split(' ').find((w, i) => w !== reel.wrong.split(' ')[i]);
+    // 비교 상자에는 낱말만 — 문장 끝 마침표가 따라오면 「조아요.」처럼 군더더기가 됩니다.
+    const wWord = reel.wrong.split(' ').find((w, i) => w !== reel.right.split(' ')[i]).replace(/[.,!?]+$/, '');
+    const rWord = reel.right.split(' ').find((w, i) => w !== reel.wrong.split(' ')[i]).replace(/[.,!?]+$/, '');
     const y = g.bottom + 50, cw = (W - PAD * 2) / 2, lx = PAD + cw / 2, rx = PAD + cw + cw / 2;
     const lw = widthOf(wWord, 66) + 24;
     inner += rise(at(p, 0, 0.3), `
@@ -220,9 +260,9 @@ function scene(reel, t) {
       <line x1="${W / 2}" y1="${y + 40}" x2="${W / 2}" y2="${y + 210}" stroke="${GRID_FAINT}" stroke-width="2"/>
       <text x="${lx}" y="${y + 140}" font-family="${SERIF}" font-size="66" font-weight="700" fill="${INK_SOFT}" text-anchor="middle">${esc(wWord)}</text>
       <line x1="${lx - lw / 2}" y1="${y + 118}" x2="${lx + lw / 2}" y2="${y + 118}" stroke="${PEN}" stroke-width="7" stroke-linecap="round"/>
-      <text x="${lx}" y="${y + 200}" font-family="${SANS}" font-size="32" font-weight="700" fill="${PEN}" text-anchor="middle">틀린 표기</text>
+      <text x="${lx}" y="${y + 200}" font-family="${SANS}" font-size="32" font-weight="700" fill="${PEN}" text-anchor="middle">${esc((reel.labels || [])[0] || '틀린 표기')}</text>
       <text x="${rx}" y="${y + 140}" font-family="${SERIF}" font-size="66" font-weight="700" fill="${GRID_DEEP}" text-anchor="middle">${esc(rWord)}</text>
-      <text x="${rx}" y="${y + 200}" font-family="${SANS}" font-size="32" font-weight="700" fill="${GRID}" text-anchor="middle">바른 표기</text>`);
+      <text x="${rx}" y="${y + 200}" font-family="${SANS}" font-size="32" font-weight="700" fill="${GRID}" text-anchor="middle">${esc((reel.labels || [])[1] || '바른 표기')}</text>`);
     inner += rise(at(p, 0.4, 0.3), fit(reel.why, y + 320, 46, { font: SANS, weight: 700, color: INK }));
   }
   // 마지막 장면은 설명 한 줄이 꼬리글 자리까지 내려와 붙어 보여서 꼬리글을 뺍니다.
@@ -309,6 +349,14 @@ function appendOutro(body, outro, out) {
       encode(tmp, tts, body);
       const dest = path.join(outDir, `${reel.file}.mp4`);
       if (fs.existsSync(outro)) appendOutro(body, outro, dest); else fs.copyFileSync(body, dest);
+      // 네이버 클립·유튜브 쇼츠용도 같이 — 끝 아웃트로만 그 채널 말투로 바꿉니다(make-reel.cjs 와 같은 자리).
+      for (const [dir, file] of [['naver-clip', 'outro_naver.mp4'], ['youtube-shorts', 'outro_youtube.mp4']]) {
+        const o = path.join(ROOT, 'channels', 'instagram', '아웃트로', file);
+        if (!fs.existsSync(o)) continue;
+        const d = path.join(ROOT, 'channels', dir, outName);
+        fs.mkdirSync(d, { recursive: true });
+        appendOutro(body, o, path.join(d, reel.file + '.mp4'));
+      }
       console.log(`완료 → ${path.relative(ROOT, dest)} (${DURATION.toFixed(1)}초 + 아웃트로)`);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
