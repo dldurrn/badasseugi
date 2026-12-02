@@ -22,6 +22,15 @@ describe('체험 횟수', () => {
     expect(sumTrial(rows, '2026-10-01')).toEqual({ start: 8, finish: 2, cta: 1 });
   });
 
+  it('오늘 하루만 보려면 오늘 날짜를 기준으로 합니다', () => {
+    const rows = [
+      { day: '2026-10-27', event: 'start', count: 3 },
+      { day: '2026-10-28', event: 'start', count: 4 },
+      { day: '2026-10-28', event: 'finish', count: 2 },
+    ];
+    expect(sumTrial(rows, '2026-10-28')).toEqual({ start: 4, finish: 2, cta: 0 });
+  });
+
   it('아무도 안 왔으면 0% 가 아니라 —', () => {
     expect(stepRate(0, 0)).toBe('—');
     expect(stepRate(1, 3)).toBe('33%');

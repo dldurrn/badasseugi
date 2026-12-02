@@ -91,6 +91,29 @@ describe('utm 꼬리표', () => {
     expect(sourceFromUtm(utm(null, 'blog', 'x'))).toBeNull();
   });
 
+  it('모음 페이지: QR 과 링크를 다른 줄로 셉니다', () => {
+    expect(sourceFromUtm(utm('dldurrn', 'qr', 'hub'))).toBe('dldurrn-qr-hub');
+    expect(sourceFromUtm(utm('dldurrn', 'link', 'hub'))).toBe('dldurrn-link-hub');
+    expect(sourceFromUtm(utm('dldurrn', 'qr'))).toBe('dldurrn-qr');
+    // 다른 medium 은 이름을 바꾸지 않습니다
+    expect(sourceFromUtm(utm('dldurrn', 'social', 'hub'))).toBe('dldurrn-hub');
+  });
+
+  it('맨 주소(/)에서 /try 로 넘어간 뒤에도 같은 꼬리표가 잡힙니다', () => {
+    // 프록시는 넘어가기 전 주소의 쿼리로 읽어 그 응답에 쿠키를 얹습니다(proxy.ts)
+    const url = new URL('https://badasseugi.com/?utm_source=dldurrn&utm_medium=qr&utm_campaign=hub');
+    const q = url.searchParams;
+    const found = detectSource({
+      param: q.get('from'),
+      utm: { source: q.get('utm_source'), medium: q.get('utm_medium'), campaign: q.get('utm_campaign') },
+      referrer: null,
+      userAgent: null,
+      ownHost: HOST,
+    });
+    expect(found).toBe('dldurrn-qr-hub');
+    expect(readSourceCookie(`bs_src=${found}`)).toBe('dldurrn-qr-hub');
+  });
+
   it('from 이 있으면 from 이 이기고, utm 은 referrer 보다 앞섭니다', () => {
     const base = { referrer: 'https://m.blog.naver.com/x/1', userAgent: null, ownHost: HOST };
     expect(detectSource({ ...base, param: 'insta', utm: utm('naver', 'blog', 'p1') })).toBe('insta');

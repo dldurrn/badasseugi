@@ -33,6 +33,9 @@ const UTM_ALIAS: Record<string, string> = {
   kakaostory: 'kakao',
 };
 
+/** 꼬리표에 이어 붙이는 utm_medium. 늘릴 때는 기존 출처의 이름이 바뀌지 않는지 보세요. */
+const MEDIUM_PARTS = new Set(['qr', 'link']);
+
 /**
  * `utm_source`·`utm_medium`·`utm_campaign` 을 꼬리표 하나로 바꿉니다.
  *
@@ -54,10 +57,15 @@ export function sourceFromUtm(utm: {
   const base = normalizeSource(head);
   if (!base) return null;
 
+  // 같은 모음 페이지에서 QR 로 온 사람과 링크로 온 사람을 가르려면 medium 이 꼬리표에 들어가야 합니다.
+  // 아무 medium 이나 넣으면 기존 꼬리표(`tistory`+`blog` 등)가 바뀌므로 qr·link 만 받습니다.
+  const medium = utm.medium?.trim().toLowerCase();
+  const withMedium = medium && MEDIUM_PARTS.has(medium) ? `${base}-${medium}` : base;
+
   const campaign = utm.campaign?.trim().toLowerCase();
-  if (!campaign) return base;
+  if (!campaign) return normalizeSource(withMedium) ?? base;
   // 길면 자릅니다. 갈래 이름이 잘려도 출처가 통째로 버려지는 것보다 낫습니다.
-  const joined = `${base}-${campaign}`.slice(0, 40).replace(/-+$/, '');
+  const joined = `${withMedium}-${campaign}`.slice(0, 40).replace(/-+$/, '');
   return normalizeSource(joined) ?? base;
 }
 

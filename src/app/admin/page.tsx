@@ -94,6 +94,8 @@ export default async function AdminPage({
   const trialRows = trial.error ? null : ((trial.data ?? []) as TrialRow[]);
   const trialWeek = trialRows ? sumTrial(trialRows, seoulDaysAgo(7)) : null;
   const trialMonth = trialRows ? sumTrial(trialRows, seoulDaysAgo(28)) : null;
+  // seoulDaysAgo(1) 은 오늘(서울) 하루입니다 — 7일·28일이 오늘을 포함하는 셈과 같습니다.
+  const trialToday = trialRows ? sumTrial(trialRows, seoulDaysAgo(1)) : null;
 
   /** 정렬과 거르기는 서로를 지우지 않습니다 — 하나를 바꿔도 다른 하나는 남습니다. */
   const hrefFor = (next: { sort?: SortKey; filter?: FilterKey }) => {
@@ -346,7 +348,7 @@ export default async function AdminPage({
         실제 가입 수는 위의 「가입한 집」과 아래 출처 표에 있습니다 — 여기 「가입 버튼」은 누른 횟수입니다.
       */}
       <h2 className="section-title mb-2">한 문장 써 보기 (로그인 전)</h2>
-      {trialWeek && trialMonth ? (
+      {trialToday && trialWeek && trialMonth ? (
         <div className="surface mb-2 overflow-x-auto">
           <table className="report-weeks">
             <thead>
@@ -361,6 +363,7 @@ export default async function AdminPage({
             </thead>
             <tbody>
               {[
+                { label: '오늘', t: trialToday },
                 { label: '최근 7일', t: trialWeek },
                 { label: '최근 28일', t: trialMonth },
               ].map(({ label, t }) => (
